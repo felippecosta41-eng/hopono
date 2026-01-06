@@ -1,0 +1,205 @@
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Green/Gold Theme - Money Magnet */
+    --background: 45 25% 97%;
+    --foreground: 276 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 276 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 276 30% 15%;
+
+    /* Deep Purple - Primary Brand */
+    --primary: 276 40% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Lavender - Secondary */
+    --secondary: 270 25% 95%;
+    --secondary-foreground: 276 40% 25%;
+
+    /* Muted */
+    --muted: 270 20% 94%;
+    --muted-foreground: 270 15% 45%;
+
+    /* Gold Accent */
+    --accent: 43 85% 50%;
+    --accent-foreground: 276 40% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 141 73% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom Colors */
+    --gold: 43 85% 50%;
+    --gold-light: 43 80% 65%;
+    --gold-dark: 43 90% 35%;
+    
+    --purple-deep: 276 40% 25%;
+    --purple-medium: 276 35% 35%;
+    --purple-light: 276 30% 50%;
+    --purple-pale: 270 30% 95%;
+    
+    --lavender: 270 25% 92%;
+    --cream: 45 30% 97%;
+
+    /* Spotify Green */
+    --spotify-green: 141 73% 42%;
+    --spotify-green-light: 141 73% 55%;
+    --spotify-green-dark: 141 75% 32%;
+    
+    /* CTA Button Colors */
+    --cta-bg: 141 73% 42%;
+    --cta-foreground: 0 0% 100%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(276 40% 22%) 0%, hsl(276 45% 35%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(141 73% 42%) 0%, hsl(141 73% 50%) 100%);
+    --gradient-purple-section: linear-gradient(180deg, hsl(276 40% 28%) 0%, hsl(276 42% 32%) 100%);
+  }
+
+  .dark {
+    --background: 276 40% 8%;
+    --foreground: 270 20% 95%;
+    --card: 276 35% 12%;
+    --card-foreground: 270 20% 95%;
+    --popover: 276 35% 12%;
+    --popover-foreground: 270 20% 95%;
+    --primary: 141 73% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 276 30% 18%;
+    --secondary-foreground: 270 20% 90%;
+    --muted: 276 25% 20%;
+    --muted-foreground: 270 15% 65%;
+    --accent: 43 85% 50%;
+    --accent-foreground: 276 40% 15%;
+    --border: 276 25% 20%;
+    --input: 276 25% 20%;
+    --ring: 141 73% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-cta {
+    background: var(--gradient-cta);
+  }
+
+  .gradient-purple-section {
+    background: var(--gradient-purple-section);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(43 85% 55%) 0%, hsl(43 90% 65%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-green {
+    background: linear-gradient(135deg, hsl(141 73% 42%) 0%, hsl(141 73% 55%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
